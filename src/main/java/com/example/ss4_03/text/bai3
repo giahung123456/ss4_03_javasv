@@ -1,0 +1,7 @@
+2. Tại sao dùng @PathVariable cho định danh và @RequestParam cho bộ lọc?
+Với Tình huống A (Xem chi tiết phim - Định danh tài nguyên): Sử dụng @PathVariable là chuẩn RESTful nhất. Bộ phim mang mã M001 là một thực thể độc lập, có thực và tồn tại cố định trong database. ID này đóng vai trò xác định tọa độ chính xác để trỏ tới thực thể đó. URL /movies/M001 thể hiện rõ tư duy: "Tôi muốn đi thẳng vào thư mục chứa bộ phim có mã M001".
+
+Với Tình huống B (Lọc theo thể loại - Tìm kiếm/Lọc): Sử dụng @RequestParam là lựa chọn tối ưu. Lúc này, client không chỉ định một bộ phim cụ thể nào cả, họ đang đứng ở tập hợp tổng là tất cả các phim (/movies) và đưa ra điều kiện: "Hãy giữ lại cho tôi những phim có thuộc tính thể loại là Sci-Fi".
+
+Tại sao không nên hoán đổi?
+Nếu hoán đổi thành /movies/Sci-Fi, URL này vô tình biến "Sci-Fi" thành một ID của một bộ phim cụ thể, gây hiểu nhầm cấu trúc. Hơn nữa, việc dùng @RequestParam giúp API vô cùng linh hoạt. Ngày mai nếu client muốn vừa lọc theo thể loại, vừa lọc theo năm sản xuất, bạn chỉ cần mở rộng URL rất dễ dàng: /movies?genre=Sci-Fi&year=2026. Nếu dùng Path Variable cho trường hợp này, cấu trúc đường dẫn sẽ trở thành một "cơn ác mộng" khi phình to.
